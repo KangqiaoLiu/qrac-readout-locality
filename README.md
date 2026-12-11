@@ -1,6 +1,6 @@
 # Readout locality and storage thresholds for the square-root bound in quantum random access codes
 
-Kangqiao Liu. Preprint: arXiv:2607.15617.
+Kangqiao Liu. Preprint: [arXiv:2607.15617](https://arxiv.org/abs/2607.15617).
 
 This repository contains the numerical data, reproducibility scripts, figure sources, and Lean 4 proofs for the revised article.
 
