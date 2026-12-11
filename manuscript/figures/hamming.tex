@@ -1,0 +1,106 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, every node/.style={text=black}]
+
+% ================= PANEL (a): Four possible corrections (column-width half) =================
+\begin{scope}[xshift=0cm, yshift=1.12cm]
+  % (a) top aligned with top border of panel (b) box (y = 2.95 - 1.12 = 1.83)
+  \node[anchor=north, font=\footnotesize, inner sep=0pt] at (0.12, 1.83) {(a)};
+
+  % Paired-flip arches: (1,2), (5,6), (4,7)
+  \draw[black, line width=1.15pt] (0.35, 0) arc[start angle=180, end angle=0, x radius=0.25, y radius=0.36];
+  \draw[black, line width=1.15pt] (2.35, 0) arc[start angle=180, end angle=0, x radius=0.25, y radius=0.36];
+  \draw[black, line width=1.15pt] (1.85, 0) arc[start angle=180, end angle=0, x radius=0.75, y radius=0.92];
+
+  % Nodes 1..7 spaced by 0.50 cm
+  \foreach \i/\x in {1/0.35, 2/0.85, 4/1.85, 5/2.35, 6/2.85, 7/3.35} {
+    \node[circle, draw=black, fill=white, minimum size=0.34cm, inner sep=0pt, line width=0.8pt] at (\x, 0) {\i};
+  }
+  % Singleton node 3 with light gray fill and double black ring
+  \draw[black, line width=0.75pt] (1.35, 0) circle (0.225cm);
+  \node[circle, draw=black, fill=black!16, minimum size=0.34cm, inner sep=0pt, line width=0.9pt] at (1.35, 0) {3};
+
+  % Straight black leader lines
+  \draw[black, line width=0.65pt] (1.35, -0.26) -- (1.35, -0.64);
+  \node[anchor=north] at (1.35, -0.66) {singleton};
+
+  \draw[black, line width=0.65pt] (2.25, 0.84) -- (1.58, 1.08);
+  \node[anchor=east] at (1.55, 1.10) {paired flips};
+\end{scope}
+
+% ================= PANEL (b): Hamming-family errors (column-width half) =================
+\begin{scope}[xshift=4.68cm, yshift=0cm]
+  \begin{axis}[
+    name=axb,
+    width=3.75cm,
+    height=2.95cm,
+    scale only axis,
+    xmin=1.5, xmax=24.5,
+    ymin=0, ymax=6.6,
+    xtick={2,8,16,24},
+    ytick={0,2,4,6},
+    xlabel={check bits $k$},
+    ylabel={scaled error $n\varepsilon$},
+    xlabel style={font=\footnotesize, yshift=1pt},
+    ylabel style={font=\footnotesize, at={(ticklabel cs:0.42)}, yshift=-3pt, name=ylabB},
+    tick align=inside,
+    major tick length=2.8pt,
+    axis line style={black, line width=0.85pt},
+    tick style={black, line width=0.7pt},
+    tick label style={font=\scriptsize},
+  ]
+    % Square-root curve (dashed black)
+    \addplot[black, line width=1.35pt, dashed, dash pattern=on 4pt off 2.5pt] coordinates {
+      (2,0.633975) (3,0.854249) (4,1.077384) (5,1.304932) (6,1.537523)
+      (7,1.774803) (8,2.015937) (9,2.260000) (10,2.506139) (11,2.753704)
+      (12,3.002201) (13,3.251290) (14,3.500754) (15,3.750440) (16,4.000244)
+      (17,4.250134) (18,4.500073) (19,4.750039) (20,5.000021) (21,5.250011)
+      (22,5.500006) (23,5.750003) (24,6.000002)
+    };
+    % Private deterministic (solid black)
+    \addplot[black, line width=1.45pt] coordinates {
+      (2,1.500000) (3,1.750000) (4,1.875000) (5,1.937500) (6,1.968750)
+      (7,1.984375) (8,1.992188) (9,1.996094) (10,1.998047) (11,1.999023)
+      (12,1.999512) (13,1.999756) (14,1.999878) (15,1.999939) (16,1.999969)
+      (17,1.999985) (18,1.999992) (19,1.999996) (20,1.999998) (21,1.999999)
+      (22,2.000000) (23,2.000000) (24,2.000000)
+    };
+    % Shared seed (dash-dotted black)
+    \addplot[black, line width=1.2pt, dash pattern=on 4.5pt off 2pt on 1.2pt off 2pt] coordinates {
+      (2,0.750000) (3,0.875000) (4,0.937500) (5,0.968750) (6,0.984375)
+      (7,0.992188) (8,0.996094) (9,0.998047) (10,0.999023) (11,0.999512)
+      (12,0.999756) (13,0.999878) (14,0.999939) (15,0.999969) (16,0.999985)
+      (17,0.999992) (18,0.999996) (19,0.999998) (20,0.999999) (21,1.000000)
+      (22,1.000000) (23,1.000000) (24,1.000000)
+    };
+
+    % Markers at k=4 and k=8
+    \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(4, 0.9375) (8, 1.992188)};
+
+    % Leader lines & labels
+    \draw[black, line width=0.65pt] (axis cs:18.0, 4.52) -- (axis cs:14.8, 5.45);
+    \node[anchor=south, font=\scriptsize] at (axis cs:12.6, 5.45) {square-root};
+
+    \draw[black, line width=0.65pt] (axis cs:19.2, 2.08) -- (axis cs:19.8, 2.75);
+    \node[anchor=south, font=\scriptsize] at (axis cs:19.6, 2.76) {private};
+
+    \draw[black, line width=0.65pt] (axis cs:20.0, 0.92) -- (axis cs:18.2, 0.44);
+    \node[anchor=east, font=\scriptsize] at (axis cs:18.0, 0.44) {shared};
+
+    \draw[black, line width=0.65pt] (axis cs:8.0, 2.18) -- (axis cs:6.8, 3.15);
+    \node[anchor=south, font=\scriptsize] at (axis cs:6.6, 3.16) {$k=8$};
+
+    \draw[black, line width=0.65pt] (axis cs:4.0, 0.78) -- (axis cs:4.5, 0.34);
+    \node[anchor=west, font=\scriptsize] at (axis cs:4.5, 0.34) {$k=4$};
+  \end{axis}
+  % Place (b) horizontally aligned with ylabel, top edge flush with top of box!
+  \node[anchor=north, font=\footnotesize, inner sep=0pt] at (ylabB.center |- axb.north) {(b)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

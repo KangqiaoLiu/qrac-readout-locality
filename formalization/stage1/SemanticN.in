@@ -1,0 +1,74 @@
+import TwoProbe
+import Mathlib.Tactic
+namespace QRAC.TwoProbe
+set_option maxRecDepth 100000
+set_option maxHeartbeats 4000000
+set_option exponentiation.threshold 8192
+def cols : List Nat := @COLS@
+theorem colsEq : cols=columns := by decide
+def packedLabel : Nat := @PACKED@
+def rNat (s : Nat) : Nat := (packedLabel >>> (3*s)) &&& 7
+def checkPoint (s : Nat) : Bool :=
+ (decide (rNat s = 0 ↔ s = 0)) &&
+ (cols.all fun g => decide (rNat s ≤ rNat (s ^^^ g) + 1)) &&
+ (decide (s=0) || cols.any fun g => decide (rNat (s ^^^ g)+1 = rNat s))
+def block (k : Nat) : Bool := (List.range 256).all fun j => checkPoint (256*k+j)
+@DECLS@
+private theorem check_blocks {k : Nat} (hk : k<32) : block k = true := by
+    interval_cases k
+@TABLE@
+theorem every_point (s : Nat) (hs : s<8192) : checkPoint s = true := by
+  have hb := check_blocks (k:=s/256) (by omega)
+  have hh := (List.all_eq_true.mp hb) (s%256) (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
+  simpa [Nat.div_add_mod] using hh
+private theorem cols_lt : ∀ g ∈ cols, g<8192 := by decide
+private theorem bounded_move (s g : Nat) (hs : s<8192) (hg : g∈cols) : (s ^^^ g)<8192 :=
+  @Nat.xor_lt_two_pow s g 13 hs (cols_lt g hg)
+private theorem local_properties (s : Nat) (hs : s<8192) :
+    (rNat s=0 ↔ s=0) ∧
+    (∀ g∈cols, rNat s ≤ rNat (s ^^^ g)+1) ∧
+    (s=0 ∨ ∃g∈cols, rNat (s ^^^ g)+1=rNat s) := by
+  have h := every_point s hs
+  simpa only [checkPoint,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,
+    List.all_eq_true,List.any_eq_true,and_assoc] using h
+def walkN (s : Nat) (moves : List Nat) : Nat := moves.foldl (· ^^^ ·) s
+private theorem construct_walk (k s : Nat) (hs : s<8192) (hk : rNat s=k) :
+    ∃ l : List Nat, (∀ g∈l, g∈cols) ∧ walkN s l=0 ∧ l.length=rNat s := by
+  induction k generalizing s with
+  | zero =>
+    have hz := (local_properties s hs).1.mp hk
+    exact ⟨[],by simp,by simpa [walkN] using hz, by simp [hk]⟩
+  | succ k ih =>
+    obtain ⟨hz,_,he⟩ := local_properties s hs
+    have hn : s≠0 := fun h => by have hh := hz.mpr h; omega
+    obtain ⟨g,hg,hd⟩ := he.resolve_left hn
+    obtain ⟨l,hgood,hw,hl⟩ := ih (s ^^^ g) (bounded_move _ _ hs hg) (by omega)
+    refine ⟨g::l,?_, hw, by simp [hl,hd]⟩
+    intro j hj
+    rcases List.mem_cons.mp hj with rfl|h
+    · exact hg
+    · exact hgood j h
+private theorem lower_walk (l : List Nat) (s : Nat) (hs : s<8192)
+    (hgood : ∀g∈l,g∈cols) (hw : walkN s l=0) : rNat s≤l.length := by
+  induction l generalizing s with
+  | nil =>
+    have hh : s=0 := hw
+    simpa only [List.length_nil,Nat.le_zero] using (local_properties s hs).1.mpr hh
+  | cons g l ih =>
+    have hg := hgood g List.mem_cons_self
+    have hl := ih (s ^^^ g) (bounded_move _ _ hs hg) (fun j hj => hgood j (List.mem_cons_of_mem g hj)) hw
+    have hstep := (local_properties s hs).2.1 g hg
+    simp only [List.length_cons]
+    omega
+theorem shortestN (s : Nat) (hs : s<8192) :
+    (∃ l : List Nat, (∀ g ∈ l, g ∈ cols) ∧ walkN s l=0 ∧ l.length=rNat s) ∧
+    (∀ l : List Nat, (∀ g ∈ l, g ∈ cols) → walkN s l=0 → rNat s≤l.length) :=
+  ⟨construct_walk _ _ hs rfl, fun l => lower_walk l s hs⟩
+theorem rank_sum_list : ((List.range 8192).map rNat).sum = 28992 := by decide
+theorem rank_hist_list :
+    (List.range 6).map (fun k => ((List.range 8192).map rNat).count k) =
+    [1,36,486,2844,4673,152] := by decide
+#print axioms shortestN
+#print axioms rank_sum_list
+#print axioms rank_hist_list
+end QRAC.TwoProbe

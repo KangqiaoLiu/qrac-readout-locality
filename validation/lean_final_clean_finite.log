@@ -1,0 +1,92 @@
+Clean verification: finite
+2026-12-11T15:56:29+00:00
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lean -j 1 -o <build>/TwoProbe.olean TwoProbe.lean
+'QRAC.TwoProbe.graph_dimensions' depends on axioms: [propext]
+'QRAC.TwoProbe.ballCounts' depends on axioms: [propext]
+'QRAC.TwoProbe.covers' depends on axioms: [propext]
+'QRAC.TwoProbe.histogram' depends on axioms: [propext]
+'QRAC.TwoProbe.numerator' does not depend on any axioms
+'QRAC.TwoProbe.successCross' does not depend on any axioms
+'QRAC.TwoProbe.strictlyAbove' does not depend on any axioms
+'QRAC.TwoProbe.squaredGap' does not depend on any axioms
+$ lean -j 1 -o <build>/GraphCodeBridge.olean GraphCodeBridge.lean
+'QRAC.GraphCode.syndrome_fundamental_cycle' depends on axioms: [propext]
+'QRAC.GraphCode.path_recovered' does not depend on any axioms
+'QRAC.GraphCode.kernel_iff_readout' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.syndrome_add' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.correction_recovered' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.anchored_recovery_unique' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.syndrome_surjective' does not depend on any axioms
+'QRAC.GraphCode.error_coset_iff_readout' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.distance_iff_correction_weight' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.Witness.lcf_is_perfect_matching' depends on axioms: [propext]
+'QRAC.GraphCode.Witness.lcf_matches_chords' depends on axioms: [propext]
+'QRAC.GraphCode.Witness.path_column_is_syndrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.chord_column_is_syndrome' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.syndrome_error_word' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.Witness.masked_error_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.errorWord_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.error_weight_le_number_of_toggles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.short_toggles_iff_short_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.radius_iff_encoded_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.bounded_columns' does not depend on any axioms
+$ lean -j 1 -o <build>/CertificateAgrees.olean CertificateAgrees.lean
+'QRAC.witness_chords_agree' depends on axioms: [propext]
+'QRAC.witness_columns_agree' depends on axioms: [propext]
+$ lean -j 1 -o <build>/SemanticN.olean SemanticN.lean
+'QRAC.TwoProbe.shortestN' depends on axioms: [propext, Quot.sound]
+'QRAC.TwoProbe.rank_sum_list' depends on axioms: [propext]
+'QRAC.TwoProbe.rank_hist_list' depends on axioms: [propext]
+$ lean -j 1 -o <build>/HammingFromRank.olean HammingFromRank.lean
+'QRAC.GraphCode.Witness.nearest_word_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.every_input_nearest_word_of_certified_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o <build>/LocalCode.olean LocalCode.lean
+'QRAC.GraphCode.Witness.certified_nearest_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.makeEncoder_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.fixedSeedRead_two_probes' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.Witness.fixedSeedRead_depends_only_on_probes' depends on axioms: [propext, Quot.sound]
+$ lean -j 1 -o <build>/LocalCodeExact.olean LocalCodeExact.lean
+'QRAC.GraphCode.Witness.allConcreteRanksCertified' depends on axioms: [propext, Quot.sound]
+'QRAC.GraphCode.Witness.actualEncode_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.GraphCode.Witness.actualEncode_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o <build>/UniformSyndrome.olean UniformSyndrome.lean
+'QRAC.GraphCode.Witness.syndrome_rank_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o <build>/QRACSharedSymmetry.olean QRACSharedSymmetry.lean
+'QRAC.SharedSymmetry.decoded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.SharedSymmetry.sum_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.SharedSymmetry.uniform_mask_permutation_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o <build>/ProtocolEndpoint.olean ProtocolEndpoint.lean
+'QRAC.GraphCode.Witness.two_probe_shared_RAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o <build>/Main.olean Main.lean
+QRAC.GraphCode.Witness.two_probe_shared_RAC :
+  Fintype.card QRAC.GraphCode.Witness.Edge = 36 ∧
+    Fintype.card (Fin 23) = 23 ∧
+      (∀ (x : QRAC.GraphCode.Witness.Input) (i : QRAC.GraphCode.Witness.Edge),
+          QRAC.GraphCode.Witness.success x i = 1385 / 1536) ∧
+        (∀ (x : QRAC.GraphCode.Witness.Input) (i : QRAC.GraphCode.Witness.Edge),
+            (1 + √(23 / 36)) / 2 < QRAC.GraphCode.Witness.success x i) ∧
+          ∀ (σ : Equiv.Perm QRAC.GraphCode.Witness.Edge) (r : QRAC.GraphCode.Witness.Input)
+            (i : QRAC.GraphCode.Witness.Edge) (m : QRAC.GraphCode.Witness.Message),
+            QRAC.GraphCode.Witness.decodeSeed m r σ i =
+              (QRAC.GraphCode.Witness.probe m (QRAC.GraphCode.Witness.queryAddresses (σ i)).1 ^^
+                  QRAC.GraphCode.Witness.probe m (QRAC.GraphCode.Witness.queryAddresses (σ i)).2 ^^
+                r (σ i))
+'QRAC.GraphCode.Witness.two_probe_shared_RAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o <build>/OneProbeOperational.olean OneProbeOperational.lean
+'QRAC.OneProbe.Operational.conditional_bias_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.OneProbe.Operational.classical_one_probe_meanBias_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.OneProbe.Operational.classical_one_probe_worst_success_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o <build>/OneProbeMeasure.olean OneProbeMeasure.lean
+'QRAC.OneProbe.Operational.classical_one_probe_arbitrary_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o <build>/SharpProbeBudget.olean SharpProbeBudget.lean
+'QRAC.GraphCode.Witness.two_reads_suffice_one_does_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finite endpoints compiled from a clean directory.
+2026-12-11T15:58:25+00:00

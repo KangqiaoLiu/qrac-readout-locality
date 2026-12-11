@@ -1,0 +1,104 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize, every node/.style={text=black}]
+
+% ================= PANEL (a): Noise response (exact same box 3.44 x 2.50 cm as Panel b) =================
+\begin{scope}[xshift=0cm, yshift=0cm]
+  \begin{axis}[
+    name=axa,
+    width=3.44cm,
+    height=2.50cm,
+    scale only axis,
+    xmode=log,
+    xmin=1e-7, xmax=1e-3,
+    ymin=0.78, ymax=1.018,
+    xtick={1e-7,1e-5,1e-3},
+    ytick={0.80,0.90,1.00},
+    yticklabels={0.8,0.9,1.0},
+    xlabel={flip probability $\eta$},
+    ylabel={success $p(\eta)$},
+    xlabel style={font=\footnotesize, yshift=1pt},
+    ylabel style={font=\footnotesize, yshift=-3pt, name=ylabA},
+    tick align=inside,
+    major tick length=2.5pt,
+    minor tick length=1.3pt,
+    axis line style={black, line width=0.85pt},
+    tick style={black, line width=0.7pt},
+    tick label style={font=\scriptsize},
+  ]
+    % Square-root line
+    \addplot[black, line width=0.95pt, dashed, dash pattern=on 3.5pt off 2.2pt, domain=1e-7:1e-3, samples=2] {0.99557731};
+    % Cyclic w=3
+    \addplot[black, line width=1.4pt, domain=1e-7:1e-3, samples=100] {0.5 + 0.5*(254/256)*((1-2*x)^3)};
+    % Systematic w=255
+    \addplot[black, line width=1.3pt, dash pattern=on 4.5pt off 1.8pt on 1.1pt off 1.8pt, domain=1e-7:1e-3, samples=140] {0.5 + 0.5*(254/256)*((1-2*x)^255)};
+
+    % w=3 placed cleanly in upper-right empty pocket, clear of right border
+    \draw[black, line width=0.55pt] (axis cs:5.5e-4, 0.994) -- (axis cs:4.5e-4, 0.968);
+    \node[anchor=north, font=\tiny, inner sep=1pt] at (axis cs:4.4e-4, 0.966) {$w\!=\!3$};
+
+    % w=255 placed cleanly above the inset, clear of both curves
+    \draw[black, line width=0.55pt] (axis cs:3.0e-4, 0.929) -- (axis cs:1.5e-4, 0.946);
+    \node[anchor=east, font=\tiny, inner sep=1pt] at (axis cs:1.45e-4, 0.946) {$w\!=\!255$};
+  \end{axis}
+
+  % (a) aligned horizontally with ylabel, top flush with upper axis frame
+  \node[anchor=north, font=\footnotesize, inner sep=0pt] at (ylabA.center |- axa.north) {(a)};
+
+  % Zoomed inset in lower-left whitespace
+  \begin{axis}[
+    at={(axa.south west)},
+    anchor=south west,
+    xshift=0.62cm,
+    yshift=0.35cm,
+    width=1.82cm,
+    height=1.10cm,
+    scale only axis,
+    axis background/.style={fill=white},
+    xmode=log,
+    xmin=1e-7, xmax=5e-4,
+    ymin=-0.85, ymax=0.68,
+    xtick={1e-7,1e-5},
+    xticklabels={\scalebox{0.80}{$10^{-7}$},\scalebox{0.80}{$10^{-5}$}},
+    ytick={0},
+    yticklabels={\scalebox{0.80}{0}},
+    ylabel={\scalebox{0.76}{$10^3\Delta p$}},
+    ylabel style={font=\tiny, yshift=-1pt},
+    tick align=inside,
+    major tick length=1.6pt,
+    minor tick length=0.9pt,
+    axis line style={black, line width=0.65pt},
+    tick style={black, line width=0.5pt},
+    tick label style={font=\tiny},
+  ]
+    \fill[black!14] (axis cs:1e-7,0) rectangle (axis cs:5e-4,0.68);
+    \addplot[black, line width=0.8pt, dashed, dash pattern=on 2.5pt off 1.8pt, domain=1e-7:5e-4, samples=2] {0};
+    \addplot[black, line width=1.1pt, domain=1e-7:5e-4, samples=100] {1000*(0.5 + 0.5*(254/256)*((1-2*x)^3) - 0.99557731)};
+    \addplot[black, line width=1.0pt, dash pattern=on 3.5pt off 1.4pt on 0.9pt off 1.4pt, domain=1e-7:5.0e-6, samples=100] {1000*(0.5 + 0.5*(254/256)*((1-2*x)^255) - 0.99557731)};
+    \addplot[only marks, mark=*, mark size=1.2pt, black] coordinates {(2.04227e-6, 0) (1.73563e-4, 0)};
+
+    % Crossing labels strictly inside empty pockets, well clear of both curves
+    \draw[black, line width=0.45pt] (axis cs:2.04227e-6, -0.05) -- (axis cs:9.0e-7, -0.34);
+    \node[anchor=north west, font=\tiny, inner sep=0.4pt] at (axis cs:1.15e-7, -0.35) {\scalebox{0.58}{$2.04\!\times\!10^{-6}$}};
+
+    \draw[black, line width=0.45pt] (axis cs:1.73563e-4, -0.05) -- (axis cs:7.0e-5, -0.44);
+    \node[anchor=north west, font=\tiny, inner sep=0.4pt] at (axis cs:7.5e-6, -0.45) {\scalebox{0.58}{$1.74\!\times\!10^{-4}$}};
+  \end{axis}
+\end{scope}
+
+% ================= PANEL (b): Original fig_rate_window.pdf (box 3.44 x 2.50 cm aligned flush!) =================
+\begin{scope}[xshift=3.88cm, yshift=-0.56cm]
+  \node[anchor=south west, inner sep=0pt] (figb) at (0, 0)
+    {\includegraphics[width=4.35cm]{fig_rate_window.pdf}};
+  % (b) aligned horizontally with fig_rate_window's y-axis label, top flush with y = 2.50 cm (box top!)
+  \node[anchor=north, font=\footnotesize, inner sep=0pt] at (0.14, 3.09) {(b)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

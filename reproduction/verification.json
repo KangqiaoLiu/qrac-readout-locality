@@ -1,0 +1,167 @@
+{
+  "seven_bit_example": [
+    {
+      "flipped_labels": [
+        3
+      ],
+      "stored_bits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer_at_1": 0,
+      "answer_at_3": 0
+    },
+    {
+      "flipped_labels": [
+        1,
+        2
+      ],
+      "stored_bits": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "answer_at_1": 1,
+      "answer_at_3": 1
+    },
+    {
+      "flipped_labels": [
+        4,
+        7
+      ],
+      "stored_bits": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "answer_at_1": 0,
+      "answer_at_3": 1
+    },
+    {
+      "flipped_labels": [
+        5,
+        6
+      ],
+      "stored_bits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "answer_at_1": 0,
+      "answer_at_3": 1
+    }
+  ],
+  "exhaustive": [
+    {
+      "n": 7,
+      "m": 4,
+      "inputs": 128,
+      "private_error": "1/4",
+      "shared_error": "1/8"
+    },
+    {
+      "n": 6,
+      "m": 4,
+      "inputs": 64,
+      "private_error": "1/4",
+      "shared_error": "1/8"
+    }
+  ],
+  "weighted_distance": [
+    {
+      "n": 6,
+      "m": 4,
+      "exterior_error_patterns": 48,
+      "syndromes_checked": 3,
+      "minimum_weighted_distance": 2,
+      "normalization": 8
+    },
+    {
+      "n": 7,
+      "m": 4,
+      "exterior_error_patterns": 112,
+      "syndromes_checked": 7,
+      "minimum_weighted_distance": 2,
+      "normalization": 8
+    },
+    {
+      "n": 15,
+      "m": 11,
+      "exterior_error_patterns": 30720,
+      "syndromes_checked": 15,
+      "minimum_weighted_distance": 2,
+      "normalization": 16
+    }
+  ],
+  "cyclic_code": {
+    "n": 511,
+    "m": 502,
+    "generator_taps": [
+      0,
+      4,
+      9
+    ],
+    "syndromes_checked": 511,
+    "choices_per_nonzero_syndrome": 256,
+    "message_basis_vectors_checked": 502,
+    "representations_compared_on_same_coordinates": true,
+    "read_width_histograms": {
+      "cyclic": {
+        "1": 9,
+        "2": 9,
+        "3": 493
+      },
+      "systematic": {
+        "1": 502,
+        "255": 9
+      }
+    },
+    "example_query_read_widths": {
+      "0": {
+        "cyclic": 1,
+        "systematic": 255
+      },
+      "9": {
+        "cyclic": 3,
+        "systematic": 1
+      }
+    },
+    "private_success": "255/256",
+    "shared_success": "511/512",
+    "p_avg_one_opt": 0.9948414110189412,
+    "p_square": 0.995577308686082,
+    "shared_gain_over_weight_one": 0.0032054639810588093,
+    "independent_flip_crossings": {
+      "cyclic": 0.00017356283479629013,
+      "systematic": 2.0422660153375833e-06
+    },
+    "threshold_ratio": 84.98541986833213
+  },
+  "cyclic_code_15": {
+    "n": 15,
+    "m": 11,
+    "generator_taps": [
+      0,
+      1,
+      4
+    ],
+    "syndromes_checked": 15,
+    "message_basis_vectors_checked": 11,
+    "read_width_histogram": {
+      "1": 4,
+      "2": 4,
+      "3": 7
+    },
+    "shared_success": "15/16",
+    "p_avg_one_opt": 0.9218951416497461,
+    "p_square": 0.9281744192888376,
+    "shared_gain_over_weight_one": 0.015604858350253936,
+    "margin": 0.009325580711162407
+  },
+  "alpha_critical": 3.5886994495620903
+}

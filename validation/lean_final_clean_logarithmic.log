@@ -1,0 +1,133 @@
+Clean verification: logarithmic
+2026-12-11T15:56:29+00:00
+56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lean -j 1 -o PrivateRAC.olean PrivateRAC.lean
+'QRAC.Logarithmic.support_of_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.meanScore_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.worstBias_le_of_uniform_row_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o OptimalBias.olean OptimalBias.lean
+'QRAC.Logarithmic.lt_opt_iff_exists_strict_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.opt_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.optDet_le_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.le_opt_of_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.opt_le_of_all_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o OptimalGlue.olean OptimalGlue.lean
+'QRAC.Logarithmic.sup_bias_limit_from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o SharpLimit.olean SharpLimit.lean
+'QRAC.Logarithmic.operational_sharp_limit_from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.natural_logarithmic_scale_eventually_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o FiniteGrid.olean FiniteGrid.lean
+'QRAC.LogGrid.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogGrid.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogGrid.card_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o HullDistribution.olean HullDistribution.lean
+'QRAC.Logarithmic.mem_convexHull_range_iff_exists_distribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o HullSeparation.olean HullSeparation.lean
+'QRAC.Logarithmic.hull_iff_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o OperationalGeometry.olean OperationalGeometry.lean
+'QRAC.Logarithmic.achievable_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.achievable_iff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.achievable_iff_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o GridOperational.olean GridOperational.lean
+'QRAC.LogGrid.log_card_sq_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogGrid.achievable_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o WeightedTail.olean WeightedTail.lean
+'QRAC.LogLower.moment_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogLower.tilted_one_twelfth' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o CubeTransfer.olean CubeTransfer.lean
+'QRAC.LogLower.typical_tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o SignGrid.olean SignGrid.lean
+'QRAC.LogGrid.sign_rac_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o Likelihood.olean Likelihood.lean
+'QRAC.LogLower.change_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogLower.uniform_projection_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o RandomBook.olean RandomBook.lean
+'QRAC.LogLower.sign_book_on_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o FiniteAchieve.olean FiniteAchieve.lean
+'QRAC.LogGrid.finite_achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o LowerSlack.olean LowerSlack.lean
+'QRAC.Logarithmic.lower_exponent_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.lower_grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.lowerGrid_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.lowerBias_eventually_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o Achievability.olean Achievability.lean
+'QRAC.Logarithmic.eventual_deterministic_achievability' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o LogarithmicEndpoint.olean LogarithmicEndpoint.lean
+'QRAC.Logarithmic.operational_logarithmic_limit_from_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o UpperSigning.olean UpperSigning.lean
+UpperSigning.lean:29:64: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+UpperSigning.lean:29:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'QRAC.LogUpper.residual_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.proj_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.discrepancy_of_same_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.private_bias_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o CubeTails.olean CubeTails.lean
+'QRAC.LogUpper.tail_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.exists_signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o Antipodes.olean Antipodes.lean
+Antipodes.lean:29:54: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [anti, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'QRAC.LogUpper.odd_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.near_antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o DecoderRows.olean DecoderRows.lean
+'QRAC.LogUpper.noncentral_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.residual_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o FiniteConverse.olean FiniteConverse.lean
+'QRAC.LogUpper.count_all_deviations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.signing_from_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.remainder_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o SparseFiber.olean SparseFiber.lean
+'QRAC.LogUpper.exists_large_sparse_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o UpperEndpoint.olean UpperEndpoint.lean
+'QRAC.LogUpper.finite_upper_signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.private_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o CapLimit.olean CapLimit.lean
+'QRAC.LogUpper.cap_limit_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o UpperLimitBridge.olean UpperLimitBridge.lean
+'QRAC.LogUpper.private_bound_of_cap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.LogUpper.choose_upper_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o SparsityLimit.olean SparsityLimit.lean
+'QRAC.LogUpper.sparsity_log_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o UpperLimit.olean UpperLimit.lean
+'QRAC.LogUpper.private_upper_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o LogarithmicLimit.olean LogarithmicLimit.lean
+'QRAC.Logarithmic.operational_logarithmic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o PositiveBiasDimension.olean PositiveBiasDimension.lean
+'QRAC.Logarithmic.positive_bias_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o Threshold.olean Threshold.lean
+'QRAC.Logarithmic.threshold_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.scaledGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.eventually_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.eventually_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j 1 -o LeastViolation.olean LeastViolation.lean
+'QRAC.Logarithmic.leastStorage_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.least_threshold_from_sequence_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.storageRatio_budgetCeil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.one_le_storageRatio_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.normalized_benchmark_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.least_violating_storage_tendsto_from_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+$ lean -j 1 -o LeastViolationEndpoint.olean LeastViolationEndpoint.lean
+'QRAC.Logarithmic.least_violating_storage_logarithmic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QRAC.Logarithmic.eventually_least_violating_storage_is_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+All selected modules built from a clean directory.
+2026-12-11T15:58:12+00:00
