@@ -17,3 +17,7 @@ python3 reproduction/verify_two_probes.py
 ```
 
 For the full formal verification, follow the instructions in the formalization README. The general quantum Pauli-weight-one theorem is not claimed as formally verified.
+
+## License
+
+The author's original code, formal proofs, and reproducibility materials are available under [MITNC-1.0](LICENSE). Manuscript text, published articles, third-party material, and dependencies retain their respective rights and licenses. Previously granted rights remain unaffected.
